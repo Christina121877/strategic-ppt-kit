@@ -1,40 +1,34 @@
-# strategic-ppt-kit
+# 战略叙事型 PPT Skill
 
-战略叙事型 PPT 生成工具包：22 页空白模版 + 可复用代码库 + 页面骨架手册。
+用真实照片作舞台、上升线作叙事骨架、图标数字作证据——产出一套 40–60 页、数据翔实、财务清晰的高管汇报型 PPT。
 
-## 快速开始
+## 三种用法
 
-**直接改模版**
-1. 打开 `templates/strategic-ppt-template.pptx`
-2. 保持 `photos/ph01.jpg`–`ph12.jpg` 文件名不变，替换成自己的照片
-3. 全篇搜索 `【` 替换占位内容
-
-**代码生成**
-```python
-import sys; sys.path.insert(0, "assets")
-from deck_kit_generic import DeckKit, Theme
-k = DeckKit("out.pptx", asset_dir="photos")
-k.page_cover(k.slide(), "ph01.jpg", "KICKER", "主标题", "副标题", "LEFT", "RIGHT")
-k.save()
-```
+| 方式 | 说明 |
+|---|---|
+| 改模版 | 打开 `templates/strategic-ppt-template.pptx`，替换 `【】` 占位内容与 `photos/` 图片 |
+| 写代码 | `assets/deck_kit_generic.py` 提供 `DeckKit` 组件库，Python 批量生成 |
+| 读手册 | `references/page-patterns.md`：12 类页面骨架 + 财务页 5 种骨架 + 排版坐标 |
 
 ## 目录
 
-| 路径 | 内容 |
-|---|---|
-| `SKILL.md` | 使用说明、五条硬规则、财务四件套、已知坑表 |
-| `assets/deck_kit_generic.py` | 可复用设计系统（主题 + 组件 + 页面骨架） |
-| `assets/build_template.py` | 模版生成器 |
-| `assets/make_placeholders.py` | 占位图生成器（备用） |
-| `references/page-patterns.md` | 12 类通用骨架 + 5 类财务骨架 + 排版坐标表 |
-| `templates/strategic-ppt-template.pptx` | 22 页空白模版 |
-| `photos/ph01.jpg`–`ph12.jpg` | 12 张占位图（真实摄影素材） |
+```
+SKILL.md                      技能说明（触发词、硬规则、已知坑）
+references/page-patterns.md   页面骨架手册
+assets/deck_kit_generic.py    可复用代码库
+assets/build_template.py      重新生成模版
+assets/make_placeholders.py   生成占位图
+templates/                    22 页空白模版
+photos/                       12 张占位摄影图
+```
 
-## 图片来源
+## 样张
 
-`photos/` 内 12 张占位图来自 Unsplash（经 picsum.photos），免费可商用授权。
-含客户照片的版本不在此包内——对外分发版只带中性占位图。
+`samples/春日出游方案_21页样张.pptx` —— 七套风格各 3 页（光束轨迹 / 雪线冷暖 / 湖山松韵 / 港埠落日 / 深空叙事 / 蓝境 / 钢蓝年报），21 页，16:9。
 
-## 已脱敏
+![封面](samples/previews/p01.png)
+![产品线](samples/previews/p10.png)
 
-无客户名称、无品牌名、无真实人物、无内部数据。
+## 许可
+
+内部使用。图片来源：占位图，可商用替换。
